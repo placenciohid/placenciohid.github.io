@@ -48,7 +48,7 @@ The average is only part of the result. These are the first query IDs, in sorted
 
 | Query | BM25 first relevant rank | Fusion first relevant rank |
 | --- | ---: | ---: |
-| Reduced responsiveness to interleukin-2 in regulatory T cells is associated with greater resistance to autoimmune diseases such as Type 1 Diabetes. (ID 1029) | 1 | 1 |
+| Synaptic activity enhances local release of brain derived neurotrophic factor from postsynaptic dendrites. (ID 1121) | 2 | 3 |
 | Replacement of histone H2A with H2A.Z slows gene activation in yeasts by stabilizing +1 nucleosomes. (ID 1041) | 5 | 4 |
 
 These comparisons motivate inspecting the individual rankings. A method can recover a difficult query while still lowering overall ranking quality. The saved results include all 300 queries, including misses.
