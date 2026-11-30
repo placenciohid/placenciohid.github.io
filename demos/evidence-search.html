@@ -3,7 +3,7 @@ layout: post
 title: Try evidence search
 description: Search public scientific abstracts and inspect their sources.
 ---
-<link rel="stylesheet" href="/assets/css/search-demo.css" />
+<link rel="stylesheet" href="/assets/css/search-demo.css?v={{ site.time | date: "%s" }}" />
 
 <p>Search a small public document collection and inspect the text behind each result. The browser uses BM25 keyword ranking; it does not generate answers or verify scientific claims.</p>
 <p><strong>Scope:</strong> this interactive excerpt contains 200 abstracts, curated from the <a href="https://huggingface.co/datasets/BeIR/scifact">BEIR SciFact dataset</a>. The separate evaluation uses all 5,183 abstracts and 300 published test queries. The example searches are based on training-split topics; the excerpt is a usability demonstration, not the test evaluation.</p>
@@ -18,4 +18,4 @@ description: Search public scientific abstracts and inspect their sources.
 <p>Source: Wadden et al., SciFact; BEIR conversion by Thakur et al. The excerpt retains <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Titles and abstracts are unchanged; 200 records were selected for this example. <a href="https://github.com/placenciohid/Resume/tree/main/data/public/scifact">Attribution and data provenance</a>.</p>
 <p><a href="/work/knowledge-search.html">Read the project and full benchmark →</a></p>
 
-<script src="/assets/js/search-demo.js" defer></script>
+<script src="/assets/js/search-demo.js?v={{ site.time | date: "%s" }}" defer></script>
