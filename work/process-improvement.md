@@ -5,6 +5,11 @@ case_study: true
 title: Process improvement and digital delivery
 summary: Payroll process diagnosis, an investment case, and coordination of a mining asset-health initiative.
 description: Process-improvement and delivery work at BHP, and how it informs my approach to data science.
+case_overview:
+  problem: "Payroll issues and operational delivery"
+  contribution: "Process diagnosis, investment case and delivery coordination"
+  outcome: "$5M+ technology funding secured; training library reduced by 58%"
+  status: "Completed professional assignments"
 ---
 
 My work at BHP covered process diagnosis, an investment case for payroll systems, and delivery coordination for a mining asset-health initiative. These assignments involved working across business and technical teams to define the problem, agree a course of action, and move the work forward.

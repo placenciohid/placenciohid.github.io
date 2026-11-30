@@ -5,9 +5,12 @@ case_study: true
 title: "Collections reporting & reconciliation"
 description: "Current receivables information backed by clear matching and counting rules."
 summary: "Current receivables information backed by clear matching and counting rules."
+case_overview:
+  problem: "Recurring collections and reconciliation review"
+  contribution: "Reporting, hourly aging and document-level controls"
+  outcome: "Shared view of overdue balances, payments and exceptions"
+  status: "Reporting delivered; related workflow development continues"
 ---
-
-{% include case-facts-commercial-reporting.html %}
 
 **Make the next action visible without losing control of the numbers underneath it.**
 
