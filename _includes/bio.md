@@ -10,7 +10,7 @@ June 2026–Present · Chicago, Illinois
 My work includes cash forecasting, collections reporting, reconciliation, and automation across Commercial Services. I developed a seven-day cash-receivables forecasting proof of concept and delivered reporting that brings overdue balances, unapplied cash, and customer risk into a shared view.
 
 **Graduate Data Scientist, Borates Digital**  
-February 2025–June 2026 · Boron, California
+February 2025–May 2026 · Boron, California
 
 I worked on production forecasting, optimization, and AI document search. I rebuilt a legacy Excel optimization model in Python, identifying $746K in confirmed savings; developed a year-ahead production forecast with 21% lower error against the prior baseline; and engineered search across more than 300,000 documents, adopted by four teams.
 

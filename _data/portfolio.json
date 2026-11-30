@@ -2,10 +2,10 @@
   {
     "slug": "forecasting",
     "project_id": "forecasting",
-    "title": "Production forecasting & planning",
+    "title": "Production forecasting",
     "group": "practice",
     "kind": "Professional work",
-    "summary": "A year-ahead production forecast and a Python planning model for Borates Digital.",
+    "summary": "A year-ahead production forecast with a time-aware evaluation trail.",
     "url": "/work/forecasting.html",
     "tags": [
       "Mining",
@@ -15,9 +15,46 @@
     "github": "https://github.com/placenciohid/Resume/tree/main/projects/forecasting",
     "image": "/assets/images/photos/mining-operations.jpg",
     "alt": "Excavators and haul trucks working at an open-pit mine.",
-    "result": "21% lower forecast error against the prior baseline; $746K in savings identified by the separate planning model.",
+    "result": "21% lower forecast error against the prior baseline.",
     "featured": true,
     "keywords": "Python"
+  },
+  {
+    "slug": "planning-optimization",
+    "project_id": "planning-optimization",
+    "title": "Annual planning optimization",
+    "group": "practice",
+    "kind": "Professional work",
+    "summary": "Rebuilding a legacy Excel planning model as an inspectable Python linear program.",
+    "url": "/work/planning-optimization.html",
+    "tags": [
+      "Python",
+      "Optimization"
+    ],
+    "github": "https://github.com/placenciohid/Resume/tree/main/projects/planning-optimization",
+    "image": "/assets/images/photos/mine-trucks.jpg",
+    "alt": "Haul trucks operating in an open-pit mine.",
+    "featured": true,
+    "keywords": "Python decision support planning",
+    "result": "$746K in confirmed savings identified; $7.3M in separate over-commitment exposure."
+  },
+  {
+    "slug": "cash-forecasting",
+    "project_id": "cash-forecasting",
+    "title": "Cash forecasting trial",
+    "group": "practice",
+    "kind": "Completed proof of concept",
+    "summary": "A seven-day cash-receivables proof of concept evaluated over four weeks.",
+    "url": "/work/cash-forecasting.html",
+    "tags": [
+      "Python",
+      "Cash forecasting"
+    ],
+    "github": "https://github.com/placenciohid/Resume/tree/main/projects/cash-forecasting",
+    "image": "/assets/images/photos/port.jpg",
+    "alt": "Shipping containers and cranes at a commercial port.",
+    "featured": false,
+    "keywords": "Python decision support planning"
   },
   {
     "slug": "commercial-reporting",
@@ -114,7 +151,7 @@
     "github": "https://github.com/placenciohid/Resume/tree/main/projects/ml-from-scratch",
     "image": "/assets/images/photos/circuits.jpg",
     "alt": "Gold connections on a dark blue printed circuit board.",
-    "featured": true,
+    "featured": false,
     "keywords": "Python"
   },
   {

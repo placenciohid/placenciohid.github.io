@@ -5,9 +5,12 @@ case_study: true
 title: "Making technical knowledge searchable"
 description: "The decisions behind a search platform spanning 300,000+ documents."
 summary: "The decisions behind a search platform spanning 300,000+ documents."
+case_overview:
+  problem: "Finding information across technical documents"
+  contribution: "Document extraction, hybrid retrieval and source traceability"
+  outcome: "300,000+ documents searchable; four adopting teams"
+  status: "Professional platform delivered; public benchmark independently reproducible"
 ---
-
-{% include case-facts-knowledge-search.html %}
 
 **Find the relevant passage, preserve its source, and give the user a way to check it.**
 
@@ -19,7 +22,49 @@ Searching a document collection involves more than placing text in a vector inde
 
 The professional implementation brought extraction, indexing, and retrieval together. Its 300,000-document scale and four-team adoption describe the delivered platform. The independent implementation here opens up a smaller part of that design: how passages are represented, ranked, combined, and returned with evidence.
 
-## An implementation small enough to inspect end to end
+
+## Evaluation on a public document collection
+
+The larger companion evaluates **5,183 scientific abstracts against all 300 queries in the published BEIR SciFact test split**. Its relevance labels were supplied by the dataset authors. This provides a more demanding retrieval task than the six-document mechanics example below.
+
+The three methods use the same full document collection: BM25, word TF-IDF with unigrams/bigrams, and reciprocal rank fusion of their top 100 results. The BM25 parameters (k1 = 1.5, b = 0.75) and fusion constant (60) are fixed. Test labels are used only for scoring, with no parameter search. The 809 train queries remain separate; only train queries supply the browser example.
+
+| Method | Recall@10 | MRR@10 | nDCG@10 |
+| --- | ---: | ---: | ---: |
+| BM25 | 77.81% | 0.6352 | 0.6663 |
+| Word TF-IDF | 72.98% | 0.5326 | 0.5759 |
+| Rank fusion | 76.96% | 0.5718 | 0.6150 |
+
+
+![Measured ranking quality for the three fixed retrieval methods](/assets/images/results/scifact-retrieval.png)
+
+Recall@10 measures how much of the labelled relevant evidence appears in the first ten results. MRR@10 rewards putting a relevant source near the top; nDCG@10 also accounts for rank and multiple relevant sources.
+
+**Fusion did not improve the BM25 baseline under these settings.** The two lexical indexes overlap in what they recognise; adding their ranks can move a strong keyword result down. I would keep the simpler baseline while investigating where a semantic retriever provides genuinely different evidence. This experiment does not evaluate semantic embeddings, OCR, generated answers or the internal Rio Tinto platform.
+
+### Where the methods disagree
+
+The average is only part of the result. These are the first query IDs, in sorted order, where each method ranks the labelled evidence better than the other; they were not chosen to imply a universal winner.
+
+| Query | BM25 first relevant rank | Fusion first relevant rank |
+| --- | ---: | ---: |
+| Synaptic activity enhances local release of brain derived neurotrophic factor from postsynaptic dendrites. (ID 1121) | 2 | 3 |
+| Replacement of histone H2A with H2A.Z slows gene activation in yeasts by stabilizing +1 nucleosomes. (ID 1041) | 5 | 4 |
+
+These comparisons motivate inspecting the individual rankings. A method can recover a difficult query while still lowering overall ranking quality. The saved results include all 300 queries, including misses.
+
+Every test query retains its labels, top-ten rankings and individual metrics. The report includes the actual input hashes and package versions, so a reviewer can reproduce a failure rather than rely on an average score. The browser demonstration is a separately curated 200-document excerpt and should not be scored as the full benchmark.
+
+**[Try the interactive search](https://placenciohid.github.io/demos/evidence-search.html)** · [Evaluation source](https://github.com/placenciohid/Resume/blob/main/projects/knowledge-search/evaluate.py) · [All per-query results](https://github.com/placenciohid/Resume/blob/main/projects/knowledge-search/benchmark-results.json) · [Dataset and license](https://github.com/placenciohid/Resume/tree/main/data/public/scifact)
+
+```bash
+python -m pip install -r requirements-analysis.txt
+python projects/knowledge-search/evaluate.py
+```
+
+The scientific-document domain supplies independent relevance labels; it does not establish performance on mining manuals. Retrieval also does not determine whether an abstract supports or refutes a claim. Source: [Wadden et al., SciFact](https://arxiv.org/abs/2004.14974); [Thakur et al., BEIR](https://arxiv.org/abs/2104.08663). Dataset and excerpt: CC BY-SA 4.0.
+
+## A compact reference for the retrieval mechanics
 
 [demo.py](https://github.com/placenciohid/Resume/blob/main/projects/knowledge-search/demo.py) searches six fictional technical and commercial documents. Each chunk carries a stable document ID, chunk ID, title, excerpt, and source path. Those fields survive every ranking step.
 

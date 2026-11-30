@@ -205,5 +205,23 @@
     "photo_alt": "Mining vehicles at an open-pit operation.",
     "photo_credit": "omid roshan",
     "canonical_id": "process-improvement"
+  },
+  "planning-optimization": {
+    "path": "projects/planning-optimization",
+    "type": "Professional work",
+    "github": "https://github.com/placenciohid/Resume/tree/main/projects/planning-optimization",
+    "photo": "/assets/images/photos/mine-trucks.jpg",
+    "photo_alt": "Haul trucks operating in an open-pit mine.",
+    "photo_credit": "omid roshan",
+    "canonical_id": "planning-optimization"
+  },
+  "cash-forecasting": {
+    "path": "projects/cash-forecasting",
+    "type": "Completed proof of concept",
+    "github": "https://github.com/placenciohid/Resume/tree/main/projects/cash-forecasting",
+    "photo": "/assets/images/photos/port.jpg",
+    "photo_alt": "Shipping containers and cranes at a commercial port.",
+    "photo_credit": "Haris Illahi",
+    "canonical_id": "cash-forecasting"
   }
 }

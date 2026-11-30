@@ -157,3 +157,7 @@ header.major>:first-child:after { display:none; }
 }
 @media(max-width:390px) { .catalog-item { display:block; } .catalog-photo { display:none; } .hero-actions { gap:1.2rem; } .hero-actions .button { width:100%; text-align:center; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .interactive-projects article,.interactive-projects article:before,.tile-cta span { transition:none!important; } .interactive-projects article.is-transitioning { transform:none; filter:none; opacity:1; } }
+
+.case-overview{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 2rem;border-top:1px solid rgba(160,180,210,.3);border-bottom:1px solid rgba(160,180,210,.3);padding:1.3rem 0;margin:1.8rem 0}
+.case-overview dt{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:#a7dce0;font-weight:600;margin-bottom:.3rem}.case-overview dd{margin:0;font-size:.95rem;line-height:1.6}
+@media(max-width:600px){.case-overview{grid-template-columns:1fr}}
