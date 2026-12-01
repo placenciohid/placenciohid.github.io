@@ -176,3 +176,11 @@ header.major>:first-child:after { display:none; }
 
 /* Data figures need the full article measure, rather than the prose measure. */
 .article-body > p:has(> img:only-child) { max-width:none; }
+
+/* Keep the hero's existing spacing when it is inside the main landmark. */
+#main #banner > .inner { padding-block:0; }
+#main #banner .role-panel h2 { margin-top:0; }
+.result-figure { margin:2rem 0; }
+.result-figure img { display:block; width:100%; height:auto; border-radius:3px; background:white; }
+.result-figure figcaption { margin-top:.7rem; color:var(--muted); font-size:.85rem; line-height:1.7; }
+@media(prefers-reduced-motion:reduce) { #banner { background-attachment:scroll; } }

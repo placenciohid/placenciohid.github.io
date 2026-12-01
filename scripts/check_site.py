@@ -57,13 +57,16 @@ for p in ROOT.rglob('*.html'):
     if re.search(r'(?i)\btwo (?:undergraduate degrees|undergrads|publications|master.s degrees)',p.read_text(encoding='utf-8')):
         errors.append(f'{p}: counted credentials must be replaced by named education/publications')
 home=(ROOT/'index.html').read_text(encoding='utf-8')
+main_content=home.split('<main id="main">',1)[-1].split('</main>',1)[0]
+if 'id="banner"' not in main_content or '<h1>' not in main_content:
+    errors.append('Homepage introduction and H1 must be inside the main content landmark')
 for required in ['hero-grid','role-description','tiles interactive-projects','Master’s in Machine Learning','Master’s in Business Analytics','/aboutme.html']:
     if required not in home: errors.append(f'Homepage missing professional presentation element: {required}')
 if 'class="proof-section"' in home or 'Two master' in home:
     errors.append('Homepage must explain role and degrees without a standalone KPI strip')
 if home.count('class="tile-cta"') != 6 or len(re.findall(r'<img[^>]+src="/assets/images/photos/', home)) != 6:
     errors.append('Homepage must expose six photographic interactive project tiles')
-for name in ['forecasting','knowledge-search','commercial-reporting','planning-optimization']:
+for name in ['forecasting','knowledge-search','commercial-reporting','planning-optimization','cash-forecasting']:
     html=(ROOT/'work'/f'{name}.html').read_text(encoding='utf-8')
     if 'technical-detail' not in html or '<pre' not in html or '<summary>' not in html:
         errors.append(f'{name}: technical walkthrough did not render as expandable code')
@@ -79,6 +82,9 @@ for source in Path('work').glob('*.md'):
     if f'href="/work/{source.stem}.html"' in related.split('</nav>',1)[0]:
         errors.append(f'{source.stem}: next case must not link to itself')
 profile=(ROOT/'aboutme.html').read_text(encoding='utf-8')
+cash=(ROOT/'work/cash-forecasting.html').read_text(encoding='utf-8')
+if 'aria-describedby="cash-result-caption"' not in cash or 'id="cash-result-caption"' not in cash:
+    errors.append('Cash forecast figure must expose its textual explanation')
 for required in ['Machine Learning','Business Analytics','Engineering Sciences','Industrial Civil Engineering','Selected publications']:
     if required not in profile: errors.append(f'Profile missing qualification: {required}')
 if errors: print('\n'.join(errors)); sys.exit(1)
