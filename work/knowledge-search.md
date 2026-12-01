@@ -26,6 +26,35 @@ Searching a document collection involves more than placing text in a vector inde
 The professional implementation brought extraction, indexing, and retrieval together. Its 300,000-document scale and four-team adoption describe the delivered platform. The independent implementation here opens up a smaller part of that design: how passages are represented, ranked, combined, and returned with evidence.
 
 
+## Making extracted pages usable for search
+
+The original preprocessing work treated a document as more than one block of text. It processed PDF pages with source-media identifiers, filenames and page numbers. A vision-extraction path supplied successful text extractions to an embedding transform, which retained the source reference and page alongside the vector representation. That gave downstream retrieval a way to identify the originating page.
+
+These are different problems from ranking: a good retriever cannot recover a page that was never extracted successfully, and a useful answer still needs enough source information for a person to check it. The preprocessing implementations reviewed here are part of the project’s development history; the public benchmark below evaluates retrieval separately.
+
+## A page-ingestion contract with visible exceptions
+
+The independent [ingestion companion](https://github.com/placenciohid/Resume/blob/main/projects/knowledge-search/ingestion.py) starts from already-extracted fictional pages. It does not perform OCR or call an embedding service. Instead, it tests the boundary between extraction and an index: provenance must exist, text must be nonempty, a vector must have the expected finite shape, and the page must belong to an active revision.
+
+| Eight fictional input rows | Rows | Treatment |
+| --- | ---: | --- |
+| Valid active pages | 2 | Ready for indexing with document, revision, page and source |
+| Failed extraction | 1 | Quarantine |
+| Empty extracted text | 1 | Quarantine |
+| Missing provenance | 1 | Quarantine |
+| Invalid embedding | 1 | Quarantine |
+| Duplicate page | 1 | Quarantine |
+| Superseded revision | 1 | Quarantine |
+
+Every input is accounted for: **two index-ready pages and six visible exceptions**. Reprocessing the same page preserves its public-example identity; changing its revision changes that identity. This explicit quarantine is a control demonstrated by the companion, not a claim that every development version of the original pipeline implemented the same queue.
+
+```bash
+python projects/knowledge-search/ingestion.py
+python -m unittest discover -s tests -p test_reporting_and_ingestion.py -v
+```
+
+[Ingestion source](https://github.com/placenciohid/Resume/blob/main/projects/knowledge-search/ingestion.py) · [Complete manifest](https://github.com/placenciohid/Resume/blob/main/projects/knowledge-search/ingestion-results.json) · [Provenance and exception tests](https://github.com/placenciohid/Resume/blob/main/tests/test_reporting_and_ingestion.py)
+
 ## Evaluation on a public document collection
 
 The larger companion evaluates **5,183 scientific abstracts against all 300 queries in the published BEIR SciFact test split**. Its relevance labels were supplied by the dataset authors. This provides a more demanding retrieval task than the six-document mechanics example below.

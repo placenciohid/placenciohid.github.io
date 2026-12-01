@@ -2,12 +2,12 @@
 project_id: commercial-reporting
 layout: post
 project_action:
-  label: "Inspect the matching logic"
+  label: "Inspect the reporting controls"
   url: "#implementation"
 case_study: true
-title: "Collections reporting & reconciliation"
+title: "Collections reporting and balance controls"
 description: "Current receivables information backed by clear matching and counting rules."
-summary: "Current receivables information backed by clear matching and counting rules."
+summary: "Rebuilding recurring receivables reporting with explainable scope, historical balances and credit netting."
 case_overview:
   problem: "Recurring collections and reconciliation review"
   contribution: "Reporting, hourly aging and document-level controls"
@@ -15,65 +15,55 @@ case_overview:
   status: "Reporting delivered; related workflow development continues"
 ---
 
-**Make the next action visible without losing control of the numbers underneath it.**
+In Rio Tinto Commercial Services, I delivered Atlantic Aluminium collections reporting, an **hourly receivables-aging feed**, and customer follow-up views. The work moved recurring review away from assembling separate SAP extracts and into a shared view of balances, credits and exceptions.
 
-In Rio Tinto Commercial Services, I delivered collections reporting for Atlantic Aluminium, an hourly accounts-receivable aging feed, and reconciliation views. The work brings overdue balances, unapplied cash, customer risk, and follow-up priorities into a shared reporting workflow. It connects process improvement with the calculation details that make a report reliable.
+## Rebuilding the report meant rebuilding its rules
 
-## The operational problem
+The difficult part was making the reported population and balances explainable. I worked on the receivables reconstruction and comparison with the source report: which customers belong in scope, which items remain open, how amounts are signed and which currency is being compared.
 
-A collector's work is organized around customers, invoices, payments, and exceptions. Those do not all share the same unit of analysis. One customer can have many invoices; one remittance document can reference several invoice lines. A report can look reasonable while overstating throughput if it repeats a document's payment value on each line.
+The implementation separates the common open-item calculation from customer-scope selection. That makes it possible to inspect excluded customers alongside included ones instead of making them disappear before the comparison. Report reconciliation compares the same currency and document population, with a separate view of mismatches.
 
-The reporting work reduces the need to assemble that picture from recurring SAP extracts. The hourly aging feed keeps the source view current, while the dashboard and reconciliation views support review and follow-up. The published outcome is the delivered reporting workflow; refreshed data and easier review support clearance, but a reporting refresh is not itself evidence of recovered cash.
+Open/cleared status also needs the full accounting-line identity. A company, fiscal year, document and line identify an item more precisely than an invoice number alone. A cleared line must not remove another still-open line from the same document.
 
-## The central design decision: define what “cleared” means
+## Making historical and live positions distinguishable
 
-The public companion evaluates **whole remittance documents**. A document is fully matched only when its references exist, its currency agrees, and the payment equals the referenced invoice total within an explicit tolerance. The term `cleared` in this example means this matching condition; actual bank settlement would require a separate confirmed source.
+The Sundry reporting work added month-end positions alongside the live view. A historical balance needs items posted by the selected date that were still open on that date—even if they have since cleared. Applying today’s closed status to last month’s report would rewrite history.
 
-| Record | Grain | Example fields |
-| --- | --- | --- |
-| Invoice | One open account item | ID, customer, currency, amount, due date, trade/sundry category |
-| Remittance | One payment advice document | ID, currency, payment amount, invoice references |
-| Reconciliation result | One remittance evaluation | Resolved line count, difference, status, missing references |
-| Aging output | Currency × category × age bucket | Open line count and amount at a stated reporting date |
+The reporting distinguishes **gross overdue, full available account credit and net overdue**. Credit is applied within the same account and original currency. Its deduction is capped at the overdue amount, while surplus credit stays visible. Customer/rules analysis supports scope review; it does not, by itself, establish who owns collection responsibility.
 
-The implementation uses `Decimal` for monetary arithmetic. It groups currencies separately and requires a caller-supplied reporting date, making a past aging calculation reproducible.
+The delivered outcome is a recurring reporting and review workflow. Hourly refresh describes cadence; source freshness, population coverage and unresolved records still need their own checks. Payment reconciliation is a separate workflow, described in [Payment reconciliation and exception review](/work/payment-reconciliation.html).
 
-## A small example with an important distinction
+## A historical-position example you can run
 
-| Fictional remittance | Referenced lines | Result | Amount |
-| --- | ---: | --- | ---: |
-| R1 | 2 | Fully matched | USD 2,000.00 |
-| R2 | 1 | Payment difference | CAD 850.00 payment against CAD 900.00 invoiced |
-| R3 | 1 unresolved reference | Missing invoice | USD 100.00 remains an exception |
+The public companion uses **12 fictional ledger lines**, two companies and two currencies. It includes an invoice that clears after January month end, a future posting, surplus credit, a reused document number and an unresolved source status. It is independent of the internal reports.
 
-The correct throughput summary is **one matched document, two invoice lines, and USD 2,000.00**. Counting two documents or USD 4,000.00 would confuse the document and line grains. [results.json](https://github.com/placenciohid/Resume/blob/main/projects/commercial-reporting/results.json) preserves the complete reconciliation and open-aging output for this fictional fixture.
+| January 31 resolved scope | Gross overdue | Full available credit | Credit deducted | Net overdue |
+| --- | ---: | ---: | ---: | ---: |
+| USD | 1,800.00 | 350.00 | 350.00 | 1,450.00 |
+| CAD | 600.00 | 700.00 | 600.00 | 0.00 |
 
-### Inspect the rule, not just the total
+The remaining **CAD 100.00** stays visible as surplus credit. Credit on another customer or in another company does not reduce these balances. The table preserves currencies separately; it does not manufacture a combined monetary total.
 
-```python
-status = ('missing_invoice' if missing or not ids else
-          'currency_mismatch' if currencies != {remit['currency']} else
-          'cleared' if abs(difference) <= tolerance else 'payment_difference')
-```
+One unresolved line remains in a review queue and the output labels the position **incomplete**. The figures describe the resolved population, rather than silently treating the unresolved balance as zero.
 
-In [demo.py](https://github.com/placenciohid/Resume/blob/main/projects/commercial-reporting/demo.py), duplicate invoice IDs, duplicate remittance IDs, and repeated invoice claims raise errors. The one-cent tolerance is an explicit example parameter. A real implementation needs business-approved matching rules, including treatment of short payments and partial allocations.
+### A later clearance must not change an earlier position
 
-## Separate scope before reporting performance
-
-Trade and sundry balances remain separate in the aging output. That makes the effect of scope visible before someone changes a collection KPI. Removing an out-of-scope item from a collections measure changes the denominator; it should be explainable and reproducible rather than achieved by hiding rows.
-
-The same principle applies to adoption and throughput: report the reporting period, exclude development/test usage, distinguish report views from operational activity, and count a remittance amount once. Usage can show that a tool is being used. Document-level processing can show what passed through it. Neither alone proves incremental cash recovery.
+For the fictional Red account in company A, the USD invoice cleared on February 10 is open at January 31. Its **1,000.00** overdue balance appears in that earlier position. By February 28, only a different **200.00** invoice remains overdue on that account. The saved output retains both positions and their source-line keys.
 
 <details id="implementation" class="technical-detail" markdown="1">
-<summary>Run and inspect the implementation <span>Source, results & reproduction</span></summary>
+<summary>Run and inspect the reporting controls <span>Historical status, credit netting and source identity</span></summary>
 
-## Reproduce and extend
+## Reproduce the positions
 
 ```bash
-python projects/commercial-reporting/demo.py
-python -m unittest discover -s tests -v
+python projects/commercial-reporting/reporting_controls.py
+python -m unittest discover -s tests -p test_reporting_and_ingestion.py -v
 ```
 
-Python 3.10+, standard library only. Tests cover aging boundaries, currency separation, duplicate identities, missing references, and whole-document throughput. The next extension would be an allocation ledger that supports partial settlements and repeated installments while preserving the document-to-line audit trail. That extension belongs in the calculation model before a dashboard presents a larger clearance number.
+The standard-library implementation uses `Decimal` for amounts and groups credit by tenant, company, customer and currency. Duplicate accounting-line keys raise an error. Its scope is deliberately small: positive invoice balances and signed on-account entries, without foreign-exchange conversion or partial-allocation history. Credit netting is a reporting adjustment within the selected scope, not an invoice-level cash allocation. Independently netted category views need an allocation policy before their results can be combined.
+
+[Calculation and fictional inputs](https://github.com/placenciohid/Resume/blob/main/projects/commercial-reporting/reporting_controls.py) · [Both saved positions](https://github.com/placenciohid/Resume/blob/main/projects/commercial-reporting/reporting-controls-results.json) · [Control tests](https://github.com/placenciohid/Resume/blob/main/tests/test_reporting_and_ingestion.py)
+
+The earlier [whole-remittance fixture](https://github.com/placenciohid/Resume/blob/main/projects/commercial-reporting/demo.py) remains available. It demonstrates exact invoice matching and document-level counting; the newer [payment-review case](/work/payment-reconciliation.html) explains why line comparisons, whole-payment review and recorded clearing state should remain separate.
 
 </details>

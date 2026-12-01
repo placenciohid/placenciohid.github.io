@@ -1,6 +1,6 @@
 {% assign evidence = site.data.projects[page.project_id] %}
 {% assign canonical_id = evidence.canonical_id | default: page.project_id %}
 {% assign next_id = 'forecasting' %}
-{% case canonical_id %}{% when 'forecasting' %}{% assign next_id = 'planning-optimization' %}{% when 'planning-optimization' %}{% assign next_id = 'knowledge-search' %}{% when 'knowledge-search' %}{% assign next_id = 'commercial-reporting' %}{% when 'commercial-reporting' %}{% assign next_id = 'cash-forecasting' %}{% when 'cash-forecasting' %}{% assign next_id = 'process-improvement' %}{% endcase %}
+{% case canonical_id %}{% when 'forecasting' %}{% assign next_id = 'planning-optimization' %}{% when 'planning-optimization' %}{% assign next_id = 'knowledge-search' %}{% when 'knowledge-search' %}{% assign next_id = 'commercial-reporting' %}{% when 'commercial-reporting' %}{% assign next_id = 'payment-reconciliation' %}{% when 'payment-reconciliation' %}{% assign next_id = 'cash-forecasting' %}{% when 'cash-forecasting' %}{% assign next_id = 'process-improvement' %}{% endcase %}
 {% assign next_project = site.data.portfolio | where: 'project_id', next_id | first %}
 <nav class="article-next" aria-label="More work"><a href="{{ '/all_posts.html' | relative_url }}">← All work &amp; studies</a><a href="{{ next_project.url | relative_url }}"><span class="related-label">Next case</span>{{ next_project.title }} →</a></nav>

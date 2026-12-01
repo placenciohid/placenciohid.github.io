@@ -66,7 +66,7 @@ if 'class="proof-section"' in home or 'Two master' in home:
     errors.append('Homepage must explain role and degrees without a standalone KPI strip')
 if home.count('class="tile-cta"') != 6 or len(re.findall(r'<img[^>]+src="/assets/images/photos/', home)) != 6:
     errors.append('Homepage must expose six photographic interactive project tiles')
-for name in ['forecasting','knowledge-search','commercial-reporting','planning-optimization','cash-forecasting']:
+for name in ['forecasting','knowledge-search','commercial-reporting','planning-optimization','cash-forecasting','payment-reconciliation']:
     html=(ROOT/'work'/f'{name}.html').read_text(encoding='utf-8')
     if 'technical-detail' not in html or '<pre' not in html or '<summary>' not in html:
         errors.append(f'{name}: technical walkthrough did not render as expandable code')
