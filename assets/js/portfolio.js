@@ -64,10 +64,11 @@
       document.querySelectorAll('[data-clear-projects]').forEach(function (control) { control.addEventListener('click', clear); });
       browser.hidden = false; update();
     }
-    function revealFragment() {
-      if (!window.location.hash) return;
+    function revealFragment(fragment) {
+      var hash = typeof fragment === 'string' ? fragment : window.location.hash;
+      if (!hash) return;
       var id;
-      try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (_) { return; }
+      try { id = decodeURIComponent(hash.slice(1)); } catch (_) { return; }
       var target = document.getElementById(id);
       if (!target) return;
       var ancestor = target, expanded = false;
@@ -77,6 +78,12 @@
       }
       if (expanded) window.requestAnimationFrame(function () { target.scrollIntoView({block:'start', behavior:'instant'}); });
     }
+    // Clicking the same fragment twice does not fire hashchange. Reopen a
+    // manually collapsed implementation without requiring another page load.
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (link) revealFragment(link.hash);
+    });
     window.addEventListener('hashchange', revealFragment);
     revealFragment();
     var body = document.querySelector('.article-body'), contents = document.querySelector('.article-contents');
