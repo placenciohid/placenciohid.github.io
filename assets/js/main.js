@@ -14,6 +14,7 @@
 		xsmall: '(max-width: 480px)',
 		xxsmall: '(max-width: 360px)'
 	});
+	var motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 	/**
 	 * Applies parallax scrolling to an element's background image.
@@ -45,6 +46,7 @@
 				on, off;
 
 			on = function() {
+				if (motionPreference.matches) { off(); return; }
 
 				$t.css('background-position', 'center 100%, center 100%, center 0px');
 
@@ -76,6 +78,10 @@
 				else
 					(on)();
 
+			});
+			motionPreference.addEventListener('change', function () {
+				if (motionPreference.matches) off();
+				else if (!skel.breakpoint('medium').active) on();
 			});
 
 		});
@@ -128,11 +134,15 @@
 			});
 
 		// Scrolly.
-			$('.scrolly').scrolly({
-				offset: function() {
-					return $header.height() - 2;
-				}
-			});
+			function configureScrolling() {
+				if (motionPreference.matches) $('body,html').stop(true);
+				$('.scrolly').scrolly({
+					speed: motionPreference.matches ? 0 : 1000,
+					offset: function() { return $header.height() - 2; }
+				});
+			}
+			configureScrolling();
+			motionPreference.addEventListener('change', configureScrolling);
 
 		// Tiles.
 			var $tiles = $('.tiles > article');
