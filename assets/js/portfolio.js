@@ -64,6 +64,21 @@
       document.querySelectorAll('[data-clear-projects]').forEach(function (control) { control.addEventListener('click', clear); });
       browser.hidden = false; update();
     }
+    function revealFragment() {
+      if (!window.location.hash) return;
+      var id;
+      try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (_) { return; }
+      var target = document.getElementById(id);
+      if (!target) return;
+      var ancestor = target, expanded = false;
+      while (ancestor) {
+        if (ancestor.tagName === 'DETAILS' && !ancestor.open) { ancestor.open = true; expanded = true; }
+        ancestor = ancestor.parentElement;
+      }
+      if (expanded) window.requestAnimationFrame(function () { target.scrollIntoView({block:'start', behavior:'instant'}); });
+    }
+    window.addEventListener('hashchange', revealFragment);
+    revealFragment();
     var body = document.querySelector('.article-body'), contents = document.querySelector('.article-contents');
     if (body && contents) {
       var headings = Array.from(body.querySelectorAll('h2[id]'));

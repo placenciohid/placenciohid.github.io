@@ -1,0 +1,62 @@
+{
+  "/assets/images/photos/circuits.jpg": {
+    "width": 1400,
+    "height": 1051
+  },
+  "/assets/images/photos/copper-mine.jpg": {
+    "width": 1800,
+    "height": 1200
+  },
+  "/assets/images/photos/factory.jpg": {
+    "width": 1400,
+    "height": 786
+  },
+  "/assets/images/photos/library.jpg": {
+    "width": 1400,
+    "height": 933
+  },
+  "/assets/images/photos/mine-trucks.jpg": {
+    "width": 1400,
+    "height": 2100
+  },
+  "/assets/images/photos/mining-operations.jpg": {
+    "width": 1800,
+    "height": 1200
+  },
+  "/assets/images/photos/operating-room.jpg": {
+    "width": 1400,
+    "height": 933
+  },
+  "/assets/images/photos/phone.jpg": {
+    "width": 1400,
+    "height": 934
+  },
+  "/assets/images/photos/port.jpg": {
+    "width": 1400,
+    "height": 933
+  },
+  "/assets/images/photos/retail.jpg": {
+    "width": 1400,
+    "height": 1750
+  },
+  "/assets/images/photos/servers.jpg": {
+    "width": 1400,
+    "height": 933
+  },
+  "/assets/images/photos/stars.jpg": {
+    "width": 1400,
+    "height": 933
+  },
+  "/assets/images/photos/video-camera.jpg": {
+    "width": 1400,
+    "height": 1085
+  },
+  "/assets/images/photos/warehouse.jpg": {
+    "width": 1400,
+    "height": 1000
+  },
+  "/assets/images/photos/wine.jpg": {
+    "width": 1400,
+    "height": 2100
+  }
+}

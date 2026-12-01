@@ -11,8 +11,13 @@ class Links(HTMLParser):
     def __init__(self, path): super().__init__(); self.path=path
     def handle_starttag(self, tag, attrs):
         attrs=dict(attrs)
-        for key in ['href','src']:
-            val=attrs.get(key,''); url=urlsplit(val)
+        targets=[attrs.get(key,'') for key in ['href','src']]
+        if tag == 'img':
+            targets += [candidate.strip().split()[0] for candidate in attrs.get('srcset','').split(',') if candidate.strip()]
+            if '/assets/images/photos/' in attrs.get('src','') and not all(attrs.get(k,'').isdigit() for k in ('width','height')):
+                errors.append(f'{self.path}: topic photo needs intrinsic dimensions')
+        for val in targets:
+            url=urlsplit(val)
             if not val or val.startswith('#') or url.scheme or url.netloc: continue
             dest=unquote(url.path)
             target=ROOT/dest.lstrip('/') if dest.startswith('/') else self.path.parent/dest
@@ -64,6 +69,15 @@ for name in ['forecasting','knowledge-search','commercial-reporting']:
         errors.append(f'{name}: technical walkthrough did not render as expandable code')
     if re.search(r'(?m)^```|^#{2,4} ',html):
         errors.append(f'{name}: unrendered Markdown in case study')
+    if 'class="button project-action"' not in html or 'id="implementation"' not in html:
+        errors.append(f'{name}: missing direct route to the public implementation')
+    if 'href="/#implementation"' in html:
+        errors.append(f'{name}: implementation link must stay on the current article')
+for source in Path('work').glob('*.md'):
+    html=(ROOT/'work'/f'{source.stem}.html').read_text(encoding='utf-8')
+    related=html.split('aria-label="More work"',1)[-1]
+    if f'href="/work/{source.stem}.html"' in related.split('</nav>',1)[0]:
+        errors.append(f'{source.stem}: next case must not link to itself')
 profile=(ROOT/'aboutme.html').read_text(encoding='utf-8')
 for required in ['Machine Learning','Business Analytics','Engineering Sciences','Industrial Civil Engineering','Selected publications']:
     if required not in profile: errors.append(f'Profile missing qualification: {required}')

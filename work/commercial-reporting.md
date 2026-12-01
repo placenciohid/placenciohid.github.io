@@ -1,6 +1,9 @@
 ---
 project_id: commercial-reporting
 layout: post
+project_action:
+  label: "Inspect the matching logic"
+  url: "#implementation"
 case_study: true
 title: "Collections reporting & reconciliation"
 description: "Current receivables information backed by clear matching and counting rules."
@@ -61,7 +64,7 @@ Trade and sundry balances remain separate in the aging output. That makes the ef
 
 The same principle applies to adoption and throughput: report the reporting period, exclude development/test usage, distinguish report views from operational activity, and count a remittance amount once. Usage can show that a tool is being used. Document-level processing can show what passed through it. Neither alone proves incremental cash recovery.
 
-<details class="technical-detail" markdown="1">
+<details id="implementation" class="technical-detail" markdown="1">
 <summary>Run and inspect the implementation <span>Source, results & reproduction</span></summary>
 
 ## Reproduce and extend
