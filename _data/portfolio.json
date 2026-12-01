@@ -59,10 +59,10 @@
   {
     "slug": "commercial-reporting",
     "project_id": "commercial-reporting",
-    "title": "Collections reporting & reconciliation",
+    "title": "Collections reporting & balance controls",
     "group": "practice",
     "kind": "Professional work",
-    "summary": "A shared view of overdue balances and payment exceptions, supported by an hourly aging feed.",
+    "summary": "Shared current and month-end positions, with overdue balances and account credits shown separately.",
     "url": "/work/commercial-reporting.html",
     "tags": [
       "Process improvement",
@@ -72,9 +72,28 @@
     "github": "https://github.com/placenciohid/Resume/tree/main/projects/commercial-reporting",
     "image": "/assets/images/photos/port.jpg",
     "alt": "Shipping containers and cranes at a commercial port.",
-    "result": "Delivered Atlantic Aluminium’s collections reporting and reconciliation views.",
+    "result": "Delivered collections reporting and an hourly receivables-aging feed.",
     "featured": true,
     "keywords": "Python"
+  },
+  {
+    "slug": "payment-reconciliation",
+    "project_id": "payment-reconciliation",
+    "title": "Payment reconciliation & exception review",
+    "group": "practice",
+    "kind": "Professional work",
+    "summary": "Whole-payment comparisons that keep matching, missing evidence and clearing status distinct.",
+    "url": "/work/payment-reconciliation.html",
+    "tags": [
+      "Reconciliation",
+      "Power Platform",
+      "Financial controls"
+    ],
+    "github": "https://github.com/placenciohid/Resume/tree/main/projects/payment-reconciliation",
+    "image": "/assets/images/photos/port.jpg",
+    "alt": "Shipping containers and cranes at a commercial port.",
+    "featured": false,
+    "keywords": "remittance payment exception invoice"
   },
   {
     "slug": "knowledge-search",

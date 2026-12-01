@@ -223,5 +223,14 @@
     "photo_alt": "Shipping containers and cranes at a commercial port.",
     "photo_credit": "Haris Illahi",
     "canonical_id": "cash-forecasting"
+  },
+  "payment-reconciliation": {
+    "path": "projects/payment-reconciliation",
+    "type": "Professional work",
+    "github": "https://github.com/placenciohid/Resume/tree/main/projects/payment-reconciliation",
+    "photo": "/assets/images/photos/port.jpg",
+    "photo_alt": "Shipping containers and cranes at a commercial port.",
+    "photo_credit": "Haris Illahi",
+    "canonical_id": "payment-reconciliation"
   }
 }
