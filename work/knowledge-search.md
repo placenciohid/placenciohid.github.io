@@ -1,6 +1,9 @@
 ---
 project_id: knowledge-search
 layout: post
+project_action:
+  label: "Try the search demo"
+  url: "/demos/evidence-search.html"
 case_study: true
 title: "Making technical knowledge searchable"
 description: "The decisions behind a search platform spanning 300,000+ documents."
@@ -106,7 +109,7 @@ Chunk size trades context against retrieval precision. Overlap can recover a pas
 
 For a larger deployment, I would evaluate source recall and ranking quality on held-out questions, inspect failures by document type, and measure extraction failures separately from retrieval failures. Access filters must apply before restricted passages enter the retrieval context. Versioned document identities also matter: a highly relevant superseded procedure can still be the wrong answer.
 
-<details class="technical-detail" markdown="1">
+<details id="implementation" class="technical-detail" markdown="1">
 <summary>Run and inspect the implementation <span>Source, results & reproduction</span></summary>
 
 ## Reproduce

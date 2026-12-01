@@ -1,6 +1,6 @@
 <section class="tiles interactive-projects" aria-label="Selected projects">
 {% for tile in site.data.portfolio %}{% if tile.featured %}
-<article><span class="image"><img src="{{ tile.image | relative_url }}" alt="" /></span><header>
+<article><span class="image"><img src="{{ tile.image | replace: '.jpg', '-1280.webp' | relative_url }}" alt="" width="{{ site.data.photos[tile.image].width }}" height="{{ site.data.photos[tile.image].height }}" decoding="async" /></span><header>
 <p class="tile-category">{{ tile.tags | slice: 0, 2 | join: ' · ' }}</p><h3><a href="{{ tile.url | relative_url }}" class="link">{{ tile.title }}</a></h3>
 <p class="tile-description">{{ tile.summary }}</p>{% if tile.result %}<p class="tile-result">{{ tile.result }}</p>{% endif %}
 <span class="tile-cta">{% if tile.group == 'practice' %}Read about the work{% else %}Method &amp; code{% endif %} <span aria-hidden="true">→</span></span></header></article>

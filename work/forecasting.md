@@ -1,6 +1,9 @@
 ---
 project_id: forecasting
 layout: post
+project_action:
+  label: "Run the public example"
+  url: "#implementation"
 case_study: true
 title: Production forecasting for year-ahead planning
 description: A 365-day production forecast and an auditable evaluation approach.
@@ -26,7 +29,7 @@ A forecast should be tested using the information available on its issue date. R
 
 It compares a previous-week baseline with a trend-and-weekday model on **91 held-out daily predictions** from a fictional series. These public results explain the evaluation design; they are separate from the professional 21% improvement.
 
-<details class="technical-detail" markdown="1">
+<details id="implementation" class="technical-detail" markdown="1">
 <summary>Run and inspect the evaluation <span>Source, results & reproduction</span></summary>
 
 {% include technical-forecasting.md %}
