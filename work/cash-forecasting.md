@@ -14,13 +14,15 @@ case_overview:
   status: "Completed trial"
 ---
 
-In Rio Tinto Commercial Services, I developed a **seven-day forecast of incoming customer payments** and evaluated it over a **four-week proof-of-concept trial**. The trial reported **77% weekly accuracy** and supported the team’s decision to continue developing forecasting.
+In Rio Tinto Commercial Services, I developed a **seven-day cash-collections forecasting proof of concept** and evaluated it over a **four-week trial**. The trial reported **77% weekly accuracy** and supported the team’s decision to continue developing forecasting.
 
 ## The question behind the model
 
-An invoice due date says when a customer should pay. Cash planning needs an estimate of when the money will arrive. I developed and evaluated the proof of concept by comparing forecast receipts with actual receipts during the trial.
+An invoice due date says when a customer should pay. Collections planning needs a view of when invoices are likely to clear. I developed and evaluated the proof of concept using invoice-level predictions and recorded clearance outcomes.
 
-The 77% is the reported measure from that short professional trial. A longer evaluation, a documented scoring definition and comparison against simple baselines would be needed to judge ongoing performance.
+The forecasting workflow weighted each invoice’s predicted daily clearance probabilities by its value, then aggregated the estimates into daily forecasts. Business-unit and payment-term views let the team examine differences that a single portfolio total would hide. The monitoring package compared daily and weekly forecasts with recorded invoice clearances. Those accounting observations are distinct from confirmed bank-receipt dates.
+
+The 77% is the reported measure from the four-week trial. Daily and weekly results need to be read separately, with the scoring period and aggregation level stated. A longer evaluation against simple baselines would be needed to judge ongoing performance.
 
 ## A cash-specific example you can inspect
 
