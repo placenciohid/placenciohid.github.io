@@ -173,3 +173,6 @@ header.major>:first-child:after { display:none; }
 #implementation { scroll-margin-top:5.5rem; }
 @media(min-width:737px) { #header nav .menu-toggle { display:none; } }
 @media(max-width:480px) { .project-evidence { align-items:stretch; flex-direction:column; gap:.5rem; } .project-evidence .button { text-align:center; } }
+
+/* Data figures need the full article measure, rather than the prose measure. */
+.article-body > p:has(> img:only-child) { max-width:none; }
