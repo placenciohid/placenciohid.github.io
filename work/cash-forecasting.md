@@ -31,4 +31,4 @@ python projects/forecasting/demo.py
 
 The same evaluation discipline applies: retain what was known on each issue date, compare models over identical windows, and investigate error by horizon. For cash, invoice status, terms, currency and the actual receipt observation need explicit dates and definitions.
 
-[Production forecasting](https://placenciohid.github.io/work/forecasting.html) · [Professional case](https://placenciohid.github.io/work/cash-forecasting.html)
+Related work: [Collections reporting and reconciliation](/work/commercial-reporting.html) · [Production forecasting](/work/forecasting.html)

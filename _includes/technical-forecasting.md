@@ -27,7 +27,7 @@ def backtest(rows, initial=84, horizon=7):
             'seasonal_naive': metrics(actual, seasonal), 'trend_plus_weekday': metrics(actual, trend)}
 ```
 
-##### Executed synthetic results
+#### Executed synthetic results
 
 ![Backtest mean absolute error on the synthetic companion data](/assets/images/topics/forecast-backtest.svg)
 

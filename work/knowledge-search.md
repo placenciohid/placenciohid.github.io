@@ -12,7 +12,7 @@ case_overview:
   problem: "Finding information across technical documents"
   contribution: "Document extraction, hybrid retrieval and source traceability"
   outcome: "300,000+ documents searchable; four adopting teams"
-  status: "Professional platform delivered; public benchmark independently reproducible"
+  status: "Platform delivered and adopted"
 ---
 
 **Find the relevant passage, preserve its source, and give the user a way to check it.**
