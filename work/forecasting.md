@@ -31,7 +31,7 @@ A forecast should be tested using the information available on its issue date. R
 
 It compares a previous-week baseline with a trend-and-weekday model on **91 held-out daily predictions** from a fictional series. These public results explain the evaluation design; they are separate from the professional 21% improvement.
 
-![Mean absolute error in the fictional rolling-origin forecast example. These public results are separate from the professional 21% improvement.](/assets/images/results/forecasting-backtest.png)
+![Observed production and two forecasts across the last 28 held-out days of the fictional rolling-origin example. These public results are separate from the professional 21% improvement.](/assets/images/results/forecasting-backtest.png)
 
 <details id="implementation" class="technical-detail" markdown="1">
 <summary>Run and inspect the evaluation <span>Source, results & reproduction</span></summary>
