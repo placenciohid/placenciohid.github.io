@@ -14,7 +14,9 @@ case_overview:
   status: "Model rebuilt and planning outputs reviewed"
 ---
 
-At Rio Tinto’s Borates Digital team, I rebuilt a legacy Excel annual financial-planning model as a **Python linear program in Palantir Foundry**. The work identified **$746K in confirmed savings** and flagged **$7.3M in separate over-commitment exposure**.
+At Rio Tinto’s Borates Digital team, I rebuilt a legacy Excel annual planning model as a **Python linear program in Palantir Foundry**. The work identified **$746K in confirmed savings** and flagged a separate **$7.3M over-commitment diagnostic**.
+
+I translated the spreadsheet’s optimization logic into code and examined the resulting plans and diagnostics. This made the objective, inputs and operating constraints directly inspectable, helping the planning review distinguish a higher-value plan from commitments the operation could not support.
 
 ## The planning decision
 
@@ -22,7 +24,7 @@ The model helped choose a plan that improved financial contribution while respec
 
 ## My contribution
 
-I translated the existing spreadsheet optimization logic into Python and examined the resulting plans and diagnostics. This made the objective, inputs and constraints available for direct inspection in code. The **$746K** is the savings identified through that professional work; the **$7.3M** is a separate exposure finding.
+I reviewed the financial objective alongside capacity use and commercial commitments. The savings finding and the over-commitment diagnostic answered different questions: where the plan could improve, and where proposed commitments needed further attention.
 
 ## A product-planning example you can run
 

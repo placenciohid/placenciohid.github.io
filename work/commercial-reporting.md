@@ -15,7 +15,9 @@ case_overview:
   status: "Reporting delivered; related workflow development continues"
 ---
 
-In Rio Tinto Commercial Services, I delivered Atlantic Aluminium collections reporting, an **hourly receivables-aging feed**, and customer follow-up views. The work moved recurring review away from assembling separate SAP extracts and into a shared view of balances, credits and exceptions.
+I delivered Atlantic Aluminium collections reporting and an **hourly receivables-aging feed** in Rio Tinto Commercial Services. The shared reporting brought overdue balances, account credits and customer follow-up information together for recurring collection reviews.
+
+The work involved more than presenting SAP data. I worked on the rules that determine which customers and accounting items appear, how balances reconcile to the source report, and how month-end positions remain accurate after later payments. The result was a shared way to review both current balances and historical positions.
 
 ## Rebuilding the report meant rebuilding its rules
 
@@ -36,6 +38,12 @@ The delivered outcome is a recurring reporting and review workflow. Hourly refre
 ## A historical-position example you can run
 
 The public companion uses **12 fictional ledger lines**, two companies and two currencies. It includes an invoice that clears after January month end, a future posting, surplus credit, a reused document number and an unresolved source status. It is independent of the internal reports.
+
+### A later payment should not rewrite month end
+
+![Fictional company A, Red account, USD: overdue invoice lines total 1,000 at January 31 and 200 at February 28. The 1,000 line clears on February 10; the separate 200 line becomes overdue in February.](/assets/images/results/collections-month-end.png)
+
+*Public example, using fictional inputs. Fictional company A, Red account, USD: overdue invoice lines total 1,000 at January 31 and 200 at February 28. The 1,000 line clears on February 10; the separate 200 line becomes overdue in February.*
 
 | January 31 resolved scope | Gross overdue | Full available credit | Credit deducted | Net overdue |
 | --- | ---: | ---: | ---: | ---: |
