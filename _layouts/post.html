@@ -7,6 +7,6 @@
 {% if page.case_overview %}<dl class="case-overview" aria-label="Project overview"><div><dt>Problem</dt><dd>{{ page.case_overview.problem }}</dd></div><div><dt>My contribution</dt><dd>{{ page.case_overview.contribution }}</dd></div><div><dt>Outcome</dt><dd>{{ page.case_overview.outcome }}</dd></div><div><dt>Status</dt><dd>{{ page.case_overview.status }}</dd></div></dl>{% endif %}
 {% if page.project_id %}{% include project-evidence.html %}<details class="article-contents" hidden><summary>In this article</summary><nav aria-label="Article contents"><ol></ol></nav></details>{% endif %}
 
-<div class="article-body">{{ content }}</div>
+<div class="article-body">{% if page.case_study %}{% assign case_intro = content | split: '<h2' | first %}{{ case_intro }}{% include project-photo.html %}{{ content | remove_first: case_intro }}{% else %}{{ content }}{% endif %}</div>
 {% if page.project_id %}{% include related-project.html %}{% endif %}
 </div></section></main>{% include footer.html %}</body></html>

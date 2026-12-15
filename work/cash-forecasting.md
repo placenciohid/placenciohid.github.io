@@ -14,13 +14,15 @@ case_overview:
   status: "Completed trial"
 ---
 
-In Rio Tinto Commercial Services, I developed a **seven-day cash-collections forecasting proof of concept** and evaluated it over a **four-week trial**. The trial reported **77% weekly accuracy** and supported the team’s decision to continue developing forecasting.
+In Rio Tinto Commercial Services, I developed and evaluated a **seven-day cash-collections forecasting proof of concept**. The **four-week trial** reported **77% weekly accuracy** and supported the team’s decision to continue developing forecasting.
+
+The proof of concept estimated invoice-level clearance probabilities, weighted them by invoice value and aggregated them into daily forecasts. Business-unit and payment-term views helped the team examine the differences behind the portfolio total. This was a completed trial, with a longer evaluation needed to establish ongoing performance.
 
 ## The question behind the model
 
 An invoice due date says when a customer should pay. Collections planning needs a view of when invoices are likely to clear. I developed and evaluated the proof of concept using invoice-level predictions and recorded clearance outcomes.
 
-The forecasting workflow weighted each invoice’s predicted daily clearance probabilities by its value, then aggregated the estimates into daily forecasts. Business-unit and payment-term views let the team examine differences that a single portfolio total would hide. The monitoring package compared daily and weekly forecasts with recorded invoice clearances. Those accounting observations are distinct from confirmed bank-receipt dates.
+The monitoring package compared daily and weekly forecasts with recorded invoice clearances. The outcome being predicted mattered: accounting clearance and bank receipt are different events, so the evaluation needed to state which one it measured.
 
 The 77% is the reported measure from the four-week trial. Daily and weekly results need to be read separately, with the scoring period and aggregation level stated. A longer evaluation against simple baselines would be needed to judge ongoing performance.
 

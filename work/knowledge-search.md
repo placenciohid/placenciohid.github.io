@@ -15,16 +15,15 @@ case_overview:
   status: "Platform delivered and adopted"
 ---
 
-**Find the relevant passage, preserve its source, and give the user a way to check it.**
+At Rio Tinto’s Borates Digital team, I engineered a knowledge-search platform covering **300,000+ documents**, adopted by **four teams**. It brought document extraction and hybrid retrieval together so users could locate relevant technical information and check its source.
 
-At Rio Tinto’s Borates Digital team, I engineered an AI knowledge-search platform covering more than **300,000 documents**, adopted by **four teams**. My work combined document extraction using vision-language models with hybrid retrieval. The operational problem was straightforward: useful information existed, but locating it across a large technical collection could take longer than the question itself warranted.
+My work connected vision-language document extraction, indexing and retrieval. Keeping document and page references with the extracted text was a practical requirement: finding a passage is useful only if the person using it can return to the original evidence.
 
 ## From files to usable evidence
 
 Searching a document collection involves more than placing text in a vector index. Scanned pages need extraction; technical identifiers need exact matching; users may describe a concept differently from the wording in a manual. A result also has to retain its document identity so the person using it can check the original context.
 
 The professional implementation brought extraction, indexing, and retrieval together. Its 300,000-document scale and four-team adoption describe the delivered platform. The independent implementation here opens up a smaller part of that design: how passages are represented, ranked, combined, and returned with evidence.
-
 
 ## Making extracted pages usable for search
 
@@ -66,7 +65,6 @@ The three methods use the same full document collection: BM25, word TF-IDF with 
 | BM25 | 77.81% | 0.6352 | 0.6663 |
 | Word TF-IDF | 72.98% | 0.5326 | 0.5759 |
 | Rank fusion | 76.96% | 0.5718 | 0.6150 |
-
 
 ![Measured ranking quality for the three fixed retrieval methods](/assets/images/results/scifact-retrieval.png)
 

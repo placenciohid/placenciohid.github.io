@@ -14,7 +14,9 @@ case_overview:
   status: Tool delivered; source maintenance continues
 ---
 
-I developed remittance-review tooling in Rio Tinto Commercial Services to bring payment advice, invoice comparisons and source exceptions into a shared workflow. The aim was to help the team see which payments could move forward for review and what evidence was missing or inconsistent.
+I developed a shared payment-reconciliation tool in Rio Tinto Commercial Services, connecting remittance documents, invoice comparisons and exceptions in one review workflow. It helped the team distinguish payments ready for review from those needing further investigation.
+
+My contribution covered document-to-line comparisons, source exceptions and review controls. An important design decision was to assess the **whole payment**: one matching invoice could not hide a difference elsewhere in the same remittance. The tool was delivered and tested; maintenance continues as upstream sources change.
 
 ## The working unit was a payment, not a green line
 
@@ -34,11 +36,17 @@ My work connected the payment document and its invoice-level detail, source comp
 
 Missing, ambiguous or incomplete comparisons remain **Unknown**. A cancellation flag that is unavailable is different from a matched source record with an explicit non-cancelled state. These distinctions matter because a refresh can complete successfully while important business evidence is still missing.
 
-The tool was delivered and tested; source maintenance continues as upstream feeds change. This case describes the review and control work, rather than claiming that every amount displayed was cash recovered. It complements the [collections reporting case](/work/commercial-reporting.html).
+Payment values describe the documents under review. The related collections reporting is covered in the [collections reporting case](/work/commercial-reporting.html).
 
 ## An independent whole-payment example
 
 The public implementation uses **six fictional payments**. Each payment contains two invoice lines. It evaluates line comparisons, the advice total, the extracted document total and any supplied bank amount. It produces a review result; it never executes a clearing action.
+
+### One matching line is not a complete payment
+
+![Fictional payment review: P2 has a matching first line and a difference on the second, so the whole payment is blocked. P5 has missing cancellation evidence, so its review state remains Unknown.](/assets/images/results/payment-review.png)
+
+*Public example, using fictional inputs. Fictional payment review: P2 has a matching first line and a difference on the second, so the whole payment is blocked. P5 has missing cancellation evidence, so its review state remains Unknown.*
 
 | Payment | Evidence in the fixture | Review result |
 | --- | --- | --- |
@@ -49,7 +57,7 @@ The public implementation uses **six fictional payments**. Each payment contains
 | P5 | Cancellation status is unavailable | Unknown |
 | P6 | Source records both lines as cleared; no bank evidence supplied | Ready for review; bank confirmation remains separate |
 
-The summary contains **two ready documents**, **two blocked** and **two unknown**. The ready-document values total **USD 600.00**, counted once for each payment rather than once per invoice line. That is the value of documents passing this fictional review, not a financial benefit or bank-settlement total.
+The fixture produces **two ready documents**, **two blocked** and **two unknown**. Ready-document values total **USD 600.00**, counted once per payment. These are fictional review results, separate from the professional outcome above.
 
 <details id="implementation" class="technical-detail" markdown="1">
 <summary>Run and inspect whole-payment review <span>Evidence states, exceptions and document counting</span></summary>

@@ -12,25 +12,27 @@ case_overview:
   status: "Completed professional assignments"
 ---
 
-At BHP, I worked across **process diagnosis, investment assessment and delivery coordination**. The common task was to connect an operational problem with a decision, then make the work clear enough for business and technical teams to carry it forward.
+At BHP, I worked across process improvement, investment assessment and digital delivery. I developed a payroll technology investment case that secured **$5M+ in funding**, coordinated **15+ specialists** on a **$2.5M mining asset-health initiative**, and simplified a training library by **58%**.
+
+These were different assignments, linked by a common responsibility: understand the operational problem, make the proposed response clear and help business and technical teams carry the work forward.
 
 ## Turning payroll issues into an investment decision
 
 As a Specialist in Enterprise Improvement, I investigated systemic payroll issues across the Americas. I used root-cause analysis and process mapping to frame the problem and developed an Opportunity Assessment for the Global Project Prioritization Board.
 
-The assessment secured **more than $5M for technology upgrades**. My contribution was the diagnosis and investment case: connecting the operating issues with a proposed response that could be assessed and prioritized. Approved funding is the outcome reported here; subsequent implementation savings are a different measure.
+The assessment secured **more than $5M for technology upgrades**. My contribution was the diagnosis and investment case: connecting the operating issues with a proposed response that could be assessed and prioritized. The result was approved investment in the proposed response.
 
 ## Taking a predictive-maintenance initiative through delivery
 
 As an Agile Delivery Practitioner in BHP’s Technology Digital Factory, I led delivery of the **$2.5M Asset Health–Escondida initiative**, working with **15+ specialists**. The team developed predictive models for mining-truck component failures and took the solution from inception through to operations.
 
-My role was coordinating delivery, risks, blockers and external dependencies. The models were a team contribution. The business case projected **$30M net present value** from preventing component failures; that is a projected investment-case value, not a realized result attributed to my individual work.
+I coordinated delivery, risks, blockers and external dependencies while the analytics team developed the models. The business case projected **$30M net present value** from preventing component failures.
 
-This is a different contribution from independently building a model. The delivery work connected the analytics team’s output with the dependencies and decisions needed to operate a solution.
+The delivery work connected the analytics team’s output with the dependencies and decisions needed to operate a solution.
 
 ## Reducing the material a team has to maintain
 
-In an earlier HR Training Specialist role, I simplified the SAP SuccessFactors training library, reducing its size by **58%**. The reported measure is the reduction in library content. It does not stand in for a measured reduction in training hours.
+In an earlier HR Training Specialist role, I simplified the SAP SuccessFactors training library, reducing its size by **58%**. This reduced the volume of content the team had to maintain.
 
 ## A clear account of responsibility and value
 
